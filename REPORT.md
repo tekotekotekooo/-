@@ -42,6 +42,6 @@ eth0             UP             10.10.0.7/24 metric 100 fe80::d20d:a1ff:fe51:5ef
 
 ![Виртуалка](proof/vm.png)
 
-На прошлом скрине не видно, к какой подсети подключена виртуалка. Поэтому я ещё проверил её через `yc compute instance get hw4-vm`. В [ответе](proof/vm.json) поле `subnet_id` совпадает с ID подсети на скрине выше.
+Виртуалка подключена к подсети `hw4-subnet`.
 
-![Подсеть виртуалки](proof/interface.png)
+![Сетевой интерфейс hw4-vm](proof/interface.png)
