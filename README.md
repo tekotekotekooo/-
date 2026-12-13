@@ -46,22 +46,6 @@ ip -brief address
 exit
 ```
 
-## Что у меня пошло не так
-
-С VPN у меня постоянно менялся IP, и SSH зависал. В итоге я оставил VPN включённым, а для SSH выбрал Wi-Fi. На моём Mac он называется `en0`.
-
-Перед `terraform plan` и `terraform apply` для такого подключения нужно взять IP именно через Wi-Fi.
-
-```bash
-export TF_VAR_ssh_ip="$(curl --interface en0 -4fsS https://api.ipify.org)"
-```
-
-А подключался я через тот же интерфейс.
-
-```bash
-ssh -o 'ProxyCommand=/usr/bin/nc -b en0 %h %p' -i ~/.ssh/cloud-hw4 ubuntu@"$(terraform output -raw vm_public_ip)"
-```
-
 ## Как всё удалить
 
 Чтобы дальше не тратить грант, после проверки можно удалить ресурсы. Команду нужно запускать из той же папки, где делали `apply`. Там Terraform хранит файл `terraform.tfstate` со списком созданных ресурсов.
